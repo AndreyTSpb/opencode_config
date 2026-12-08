@@ -1,0 +1,115 @@
+{
+  "mcp": {
+    "servers": {
+      "browse": {
+        "type": "local",
+        "command": [
+          "C:\\Users\\Енот Потаскун\\.local\\bin\\browse.exe",
+          "mcp"
+        ],
+        "cwd": "C:\\Users\\Енот Потаскун",
+        "pool": true,
+        "environment": {
+          "OPENCODE_BROWSER_RUNTIME": "auto-update"
+        }
+      }
+    }
+  },
+
+  "model": "home-llm/tiel",
+  "default_agent": "local",
+
+  "providers": {
+    "home-llm": {
+      "name": "Home LLM (llama.cpp)",
+      "package": "@opencode/ai/providers/openai-compatible",
+      "settings": {
+        "baseURL": "http://192.168.8.113:8080/v1",
+        "apiKey": "RoD7h8BsoBYNuLgUnG0j3YlewmaQQdZfsjWmA2XMeU",
+        "headerTimeout": 900000,
+        "chunkTimeout": false
+      },
+      "models": {
+        "tiel": {
+          "modelID": "Tiel-Coder-35B-A3B-MTP-UD-IQ3_XXS",
+          "name": "Tiel-Coder 35B-A3B",
+          "limit": { "context": 131072, "output": 16384 },
+          "capabilities": { "tools": true, "input": ["text"], "output": ["text"] },
+          "compatibility": {
+            "reasoningField": "reasoning_content",
+            "maxTokensField": "max_tokens"
+          }
+        },
+        "qwen36": {
+          "modelID": "Qwen3.6-35B-A3B-UD-Q3_K_XL",
+          "name": "Qwen3.6 35B-A3B",
+          "limit": { "context": 131072, "output": 16384 },
+          "capabilities": { "tools": true, "input": ["text"], "output": ["text"] },
+          "compatibility": {
+            "maxTokensField": "max_tokens"
+          }
+        },
+		"qwen4": {
+		  "modelID": "Qwen4-35B-A3B-IQ2Q",
+		  "name": "Qwen4 35B IQ2-Quality",
+		  "limit": { "context": 32768, "output": 12288 },
+		  "capabilities": { "tools": true, "input": ["text"], "output": ["text"] },
+		  "compatibility": {
+			"reasoningField": "reasoning_content",
+			"maxTokensField": "max_tokens"
+		  }
+		},
+		"qwen4iq4": {
+		  "modelID": "Qwen4-35B-A3B-IQ4_XS",
+		  "name": "Qwen4 35B IQ4_XS (slow)",
+		  "limit": { "context": 32768, "output": 12288 },
+		  "capabilities": { "tools": true, "input": ["text"], "output": ["text"] },
+		  "compatibility": {
+			"reasoningField": "reasoning_content",
+			"maxTokensField": "max_tokens"
+		  }
+		}
+      }
+    },
+	"home-inkling": {
+		"name": "Inkling 2 Mini",
+		"package": "@opencode/ai/providers/openai-compatible",
+		"settings": {
+			"baseURL": "http://192.168.8.113:8081/v1",
+			"apiKey": "APIKEY",
+			"headerTimeout": 900000,
+			"chunkTimeout": false
+		},
+		"models": {
+			"inkling": {
+			  "modelID": "Inkling-2-Mini-IQ3_XXS",
+			  "name": "Inkling 2 Mini Q3",
+			  "limit": { "context": 32768, "output": 12288 },
+			  "capabilities": { "tools": true, "input": ["text"], "output": ["text"] },
+			  "compatibility": {
+				"reasoningField": "reasoning_content",
+				"maxTokensField": "max_tokens"
+			  }
+			}
+		}
+	}
+  },
+
+  "compaction": {
+    "auto": true,
+    "keep": { "tokens": 16000 },
+    "buffer": "25%"
+  },
+
+  "agents": {
+    "local": {
+      "mode": "primary",
+      "model": "home-llm/tiel",
+      "steps": 12,
+      "permissions": [
+        { "action": "subagent", "resource": "*", "effect": "deny" },
+        { "action": "webfetch", "resource": "*", "effect": "deny" }
+      ]
+    }
+  }
+}
